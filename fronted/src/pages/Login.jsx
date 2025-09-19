@@ -110,98 +110,140 @@ const Login = () => {
   }, [token, navigate]);
 
   return (
-    <form
-      onSubmit={handleSubmitHandler}
-      className="flex flex-col items-center w-[90%] m-auto sm:max-w-96 mt-14 gap-4 text-gray-700"
-    >
-      <div className="flex items-center gap-2 mb-2 mt-10">
-        <p className="prata-regular text-3xl">{currentState}</p>
-        <p className="border-none h-[1.5px] w-8 bg-gray-800"></p>
-      </div>
-      {currentState === "Login" || currentState === "Verify OTP" ? null : (
-        <input
-          onChange={(e) => setName(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-800"
-          type="text"
-          placeholder="Name"
-          required
-        />
-      )}
-      {/* Email field: Display email and readonly during OTP verification */}
-      <input
-      className={`w-full px-3 py-2 border border-gray-800 ${currentState === "Verify OTP" ? "bg-gray-200 cursor-not-allowed" : ""}`}
-      type="text"
-      value={email}
-      placeholder= "Email"
-      required
-      readOnly={currentState === "Verify OTP"} // Makes the input readonly during OTP verification
-      onChange={(e) => setEmail(e.target.value)} // Only allows changes when not in OTP verification state
-    />
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-2">{currentState}</h2>
+            <div className="w-16 h-1 bg-blue-500 mx-auto rounded-full"></div>
+            <p className="text-gray-600 mt-4">
+              {currentState === "Sign Up" 
+                ? "Create your account to get started" 
+                : currentState === "Verify OTP" 
+                ? "Enter the code sent to your email"
+                : "Welcome back! Sign in to continue"
+              }
+            </p>
+          </div>
 
-      {/* Password field: Hide during OTP verification */}
-      {currentState !== "Verify OTP" && (
-    <div className="relative w-full">
-      <input
-        onChange={(e) => setPassword(e.target.value)}
-        className="w-full px-3 py-2 border border-gray-800"
-        type={showPassword ? "text" : "password"}
-        value={password}
-        placeholder="Password"
-        required
-      />
-   <button
-  type="button"
-  onClick={() => setShowPassword(!showPassword)}
-  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-800"
->
-  <img
-    src={showPassword ? show : hide}
-    alt={showPassword ? "Hide Password" : "Show Password"}
-    className="w-5 h-5"
-  />
-</button>
+          <form onSubmit={handleSubmitHandler} className="space-y-6">
+            {/* Name Field */}
+            {currentState === "Sign Up" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                <input
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
+                  type="text"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+            )}
+
+            {/* Email Field */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <input
+                className={`w-full px-4 py-3 border-2 rounded-lg transition-colors ${
+                  currentState === "Verify OTP" 
+                    ? "border-gray-200 bg-gray-100 cursor-not-allowed" 
+                    : "border-gray-300 focus:border-blue-500 focus:outline-none"
+                }`}
+                type="email"
+                value={email}
+                placeholder="Enter your email"
+                required
+                readOnly={currentState === "Verify OTP"}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+
+            {/* Password Field */}
+            {currentState !== "Verify OTP" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <div className="relative">
+                  <input
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full px-4 py-3 pr-12 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    placeholder="Enter your password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 hover:bg-gray-100 rounded transition-colors"
+                  >
+                    <img
+                      src={showPassword ? show : hide}
+                      alt={showPassword ? "Hide Password" : "Show Password"}
+                      className="w-5 h-5"
+                    />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* OTP Field */}
+            {currentState === "Verify OTP" && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Verification Code</label>
+                <input
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors text-center text-lg tracking-wider"
+                  type="text"
+                  value={otp}
+                  placeholder="Enter 6-digit code"
+                  required
+                  maxLength="6"
+                />
+              </div>
+            )}
+
+            {/* Action Links */}
+            <div className="flex justify-between items-center text-sm">
+              <button
+                type="button"
+                className="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+              >
+                Forgot Password?
+              </button>
+              
+              <button
+                type="button"
+                onClick={() => setCurrentState(currentState === "Login" ? "Sign Up" : "Login")}
+                className="text-blue-600 hover:text-blue-800 hover:underline transition-colors font-medium"
+              >
+                {currentState === "Login" ? "Create Account" : "Sign In Instead"}
+              </button>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors shadow-lg hover:shadow-xl"
+            >
+              {currentState === "Sign Up"
+                ? "Create Account"
+                : currentState === "Verify OTP"
+                ? "Verify Code"
+                : "Sign In"}
+            </button>
+
+            
+          </form>
+        </div>
+
+        {/* Footer */}
+        <p className="text-center text-gray-500 text-sm mt-6">
+          Powered by <span className="text-blue-600 font-semibold">UniqShop </span>
+        </p>
+      </div>
     </div>
-  )}
-      {currentState === "Verify OTP" && (
-        <input
-          onChange={(e) => setOtp(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-800"
-          type="text"
-          value={otp}
-          placeholder="Enter OTP"
-          required
-        />
-      )}
-
-      <div className="w-full flex justify-between text-sm mt-[-8px]">
-        <p className="cursor-pointer">Forgot your Password</p>
-        {currentState === "Login" ? (
-          <p
-            onClick={() => setCurrentState("Sign Up")}
-            className="cursor-pointer"
-          >
-            Create account
-          </p>
-        ) : (
-          <p
-            onClick={() => setCurrentState("Login")}
-            className="cursor-pointer"
-          >
-            Login here
-          </p>
-        )}
-      </div>
-      <button
-        type="submit"
-        className="bg-black text-white font-light px-8 py-2 mt-4"
-      >
-        {currentState === "Sign Up"
-          ? "Sign Up"
-          : currentState === "Verify OTP"
-            ? "Verify OTP"
-            : "Login"}
-      </button>
-    </form>
   );
 };
 

@@ -36,7 +36,7 @@ const About = () => {
             Our mission is to create a lasting impact by offering products that 
             enhance everyday lives. We aim to inspire and empower our customers 
             with innovative solutions that are not only functional but also 
-            environmentally responsible. At UniqShop, we strive to be a brand 
+            environmentally responsible. At Fonevit, we strive to be a brand 
             that people can rely on, fostering a sense of belonging and trust 
             through every interaction.
           </p>

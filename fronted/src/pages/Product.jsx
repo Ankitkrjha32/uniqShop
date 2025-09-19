@@ -30,12 +30,12 @@ const Product = () => {
   }, [productId, products]);
 
   return productData ? (
-    <div className="border-t-2 pt-10 transition-opacity ease-in duration-500 opacity-100">
+    <div className="border-t-2 pt-10 pl-10 transition-opacity ease-in duration-500 opacity-100">
       <div className="flex gap-12 sm:gap-12 flex-col sm:flex-row">
 
         {/* Product Image */}
         <div className="flex-1 flex flex-col-reverse sm:flex-row gap-2">
-          <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] w-full">
+          <div className="flex sm:flex-col overflow-x-auto sm:overflow-y-scroll justify-between sm:justify-normal sm:w-[18.7%] ">
             {productData.image.map((item, index) => (
               <img
                 onClick={() => setImage(item)}
@@ -46,15 +46,15 @@ const Product = () => {
               />
             ))}
           </div>
-          <div className="w-full sm:w-[80%]">
-            <img src={image} className="w-full h-auto" alt="" />
+          <div className="sm:w-[75%] sm:h-[50%]">
+            <img src={image} alt="" className="w-full h-auto" />
           </div>
         </div>
 
         {/* Product Info */}
         <div className="flex-1">
           <h1 className="font-medium text-2xl mt-2">{productData.name}</h1>
-          <div className="flex items-center gap-2 mt-2">
+          <div className="flex items-center gap-2 mt-2 ">
             <img src={assets.star_icon} className="w-3.5" alt="" />
             <img src={assets.star_icon} className="w-3.5" alt="" />
             <img src={assets.star_icon} className="w-3.5" alt="" />

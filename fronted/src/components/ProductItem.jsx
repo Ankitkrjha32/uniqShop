@@ -12,6 +12,7 @@ const truncateName = (name, length = 30) => {
 
 const ProductItem = ({id,image,name,price}) => {
     const {currency} = useContext(ShopContext);
+    console.log("id,image,name,price in product item is",id,image,name,price);
     
     return (
     <Link to={`/product/${id}`} className='text-gray-700 cursor-pointer'>

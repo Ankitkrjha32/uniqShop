@@ -10,7 +10,7 @@ const Footer = () => {
             <div>
                 <img src={assets.logo} alt="" className='w-32 mb-5' />
                 <p className='w-full sm:w-2/3 text-gray-600'>
-  UniqShop Clothing is your one-stop destination for the latest trends in fashion. Explore our exclusive collections and enjoy seamless shopping with quality products, amazing deals, and exceptional service. Your style, your way—always with UniqShop Clothing.
+  UniqShop  Clothing is your one-stop destination for the latest trends in fashion. Explore our exclusive collections and enjoy seamless shopping with quality products, amazing deals, and exceptional service. Your style, your way—always with UniqShop  Clothing.
 </p>
 
             </div>
@@ -38,7 +38,7 @@ const Footer = () => {
         </div>
         <div>
                 <hr />
-                <p className='py-5 text-sm text-center'>Copyright 2025@ UniqShop.com - All Right Reserved By Aaryan Nagar , Faizan , Mohit ,Aryan </p>
+                <p className='py-5 text-sm text-center'>Copyright 2025@ UniqShop .com - All Right Reserved By Aaryan Nagar , Faizan , Mohit ,Aryan </p>
             </div>
     </div>
   )
