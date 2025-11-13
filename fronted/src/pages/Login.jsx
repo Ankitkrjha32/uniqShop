@@ -49,6 +49,8 @@ const Login = () => {
           navigate("/"); // Redirect on successful login
         } else {
           toast.error(response.data.message);
+          console.log(response.data.message)
+          console.log(error)
         }
       } else if (currentState === "Verify OTP") {
         // OTP verification logic

@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import Title from "../components/Title";
-import { assets, products } from "../assets/frontend assets/assets";
+import { assets } from "../assets/frontend assets/assets";
 import CartTotal from "../components/CartTotal";
 import { ShopContext } from "../context/ShopContext";
 import axios from "axios";
@@ -12,7 +12,7 @@ import { jwtDecode } from 'jwt-decode';
 const PlaceOrder = () => {
 
   const [method, setMethod] = useState("cod");
-  const { navigate, backendUrl, token, cartItems, setCartItems, getCartAmount, delivery_fee, products } = useContext(ShopContext);
+  const { navigate, backendUrl, token, cartItems, setCartItems, getCartAmount, delivery_fee,products } = useContext(ShopContext);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
